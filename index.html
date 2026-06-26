@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Shoaib — Data & Research Analyst | Climate Resilience & Development Research</title>
+<meta name="description" content="Muhammad Shoaib is a Data & Research Analyst specializing in climate resilience, development research, and evidence-based decision making.">
+<meta property="og:title" content="Muhammad Shoaib — Data & Research Analyst">
+<meta property="og:description" content="Climate resilience, development research, and evidence-based decision making.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FF0000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F172A;
+    --teal:#0F766E;
+    --emerald:#10B981;
+    --bg:#F8FAFC;
+    --bg-alt:#EEF2F6;
+    --text:#1E293B;
+    --text-soft:#475569;
+    --card:#FFFFFF;
+    --border:#E2E8F0;
+    --shadow:0 4px 16px rgba(15,23,42,0.06);
+    --shadow-lg:0 12px 32px rgba(15,23,42,0.10);
+    --radius:14px;
+    --max:1180px;
+  }
+  html.dark{
+    --bg:#0B1220;
+    --bg-alt:#0F1A2B;
+    --text:#E2E8F0;
+    --text-soft:#9AAAC0;
+    --card:#111B2E;
+    --border:#1E2C45;
+    --shadow:0 4px 16px rgba(0,0,0,0.35);
+    --shadow-lg:0 16px 40px rgba(0,0,0,0.5);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.65;
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+  h1,h2,h3,h4{font-family:'Manrope', sans-serif; color:var(--navy); margin:0;}
+  html.dark h1, html.dark h2, html.dark h3, html.dark h4{color:#F1F5F9;}
+  a{color:var(--teal); text-decoration:none;}
+  img{max-width:100%; display:block;}
+  :focus-visible{outline:2px solid var(--emerald); outline-offset:3px;}
+
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--navy); color:#fff;
+    padding:10px 16px; z-index:200;
+  }
+  .skip-link:focus{left:0;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'Manrope', sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); margin-bottom:10px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:'Manrope', sans-serif;
+    font-weight:600; font-size:15px; padding:13px 24px; border-radius:9px; border:1.5px solid transparent;
+    cursor:pointer; transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:#0d6359; box-shadow:var(--shadow-lg);}
+  .btn-outline{background:transparent; border-color:var(--border); color:var(--text);}
+  .btn-outline:hover{border-color:var(--teal); color:var(--teal);}
+  .btn-sm{padding:9px 16px; font-size:13.5px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .brand{font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; color:var(--navy);}
+  html.dark .brand{color:#F1F5F9;}
+  .nav-links{display:flex; align-items:center; gap:30px;}
+  .nav-links a{
+    font-family:'Manrope',sans-serif; font-weight:600; font-size:14.5px; color:var(--text-soft);
+  }
+  .nav-links a:hover{color:var(--teal);}
+  .nav-controls{display:flex; align-items:center; gap:12px;}
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--border);
+    background:var(--card); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:16px;
+  }
+  .nav-toggle{display:none;}
+  @media (max-width:860px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background:var(--bg);
+      border-bottom:1px solid var(--border); flex-direction:column; align-items:flex-start;
+      padding:20px 28px 26px; gap:16px; display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:90px 0 70px; overflow:hidden;}
+  .hero-grid{
+    position:absolute; inset:0; z-index:0; opacity:0.5;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 85%);
+  }
+  .hero-dots{position:absolute; inset:0; z-index:0;}
+  .hero-inner{
+    position:relative; z-index:1; display:grid; grid-template-columns:1fr 320px;
+    gap:60px; align-items:center;
+  }
+  @media (max-width:860px){ .hero-inner{grid-template-columns:1fr; gap:36px;} }
+  .hero-text h1{font-size:clamp(34px,5vw,52px); line-height:1.08; margin-bottom:10px;}
+  .hero-role{font-family:'Manrope',sans-serif; font-weight:700; font-size:clamp(17px,2.2vw,20px); color:var(--teal); margin-bottom:18px;}
+  .hero-statement{max-width:560px; color:var(--text-soft); font-size:16.5px; margin-bottom:30px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-photo{
+    width:100%; aspect-ratio:1/1.05; border-radius:18px; overflow:hidden;
+    box-shadow:var(--shadow-lg); border:1px solid var(--border);
+    background:linear-gradient(155deg, var(--navy), var(--teal));
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  .hero-photo .ph-fallback{color:#fff; font-family:'Manrope',sans-serif; text-align:center; padding:20px;}
+  .hero-photo .ph-fallback .initials{font-size:54px; font-weight:800; letter-spacing:0.02em;}
+  .hero-photo .ph-fallback small{display:block; font-size:12px; opacity:0.75; margin-top:8px;}
+
+  /* ---------- STATS ---------- */
+  .stats{padding:0 0 70px;}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media (max-width:860px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+  .stat-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px 22px; box-shadow:var(--shadow);
+  }
+  .stat-card .num{font-family:'Manrope',sans-serif; font-weight:800; font-size:34px; color:var(--teal);}
+  .stat-card .lbl{font-size:13.5px; color:var(--text-soft); margin-top:4px;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;}
+  section.alt{background:var(--bg-alt);}
+  #skills{background:var(--teal);}
+  #skills .sec-head .eyebrow,
+  #skills .sec-head h2,
+  #skills .sec-lede{color:#ECFEF7;}
+  #skills .grid-4 .skill-card{background:var(--card); border-color:var(--border);}
+  .sec-head{max-width:680px; margin-bottom:46px;}
+  .sec-head h2{font-size:clamp(28px,3.6vw,38px); margin-top:6px;}
+  .sec-lede{color:var(--text-soft); margin-top:14px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-body{
+    max-width:760px;
+    background:var(--teal);
+    color:#ECFEF7;
+    font-size:16.5px;
+    padding:28px 32px;
+    border-radius:18px;
+  }
+  .about-body p{margin:0 0 16px;}
+
+  /* ---------- CARD GRIDS (areas / skills) ---------- */
+  .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.grid-4{grid-template-columns:1fr;}}
+  .area-card, .skill-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px 22px; box-shadow:var(--shadow); transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .area-card:hover, .skill-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+  .area-card .dot, .skill-card .dot{
+    width:38px; height:38px; border-radius:10px; background:rgba(16,185,129,0.12);
+    color:var(--emerald); display:flex; align-items:center; justify-content:center;
+    font-size:18px; margin-bottom:14px;
+  }
+  .area-card h3, .skill-card h3{font-size:17px; margin-bottom:10px;}
+  .area-card ul, .skill-card ul{margin:0; padding:0; list-style:none; font-size:14px; color:var(--text-soft);}
+  .area-card li, .skill-card li{padding:4px 0; border-top:1px dashed var(--border);}
+  .area-card li:first-child, .skill-card li:first-child{border-top:none;}
+
+  /* ---------- PROJECTS ---------- */
+  .filter-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:34px;}
+  .filter-btn{
+    font-family:'Manrope',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 16px; border-radius:999px; border:1.5px solid var(--border);
+    background:var(--card); color:var(--text-soft); cursor:pointer;
+  }
+  .filter-btn.active{background:var(--navy); border-color:var(--navy); color:#fff;}
+  html.dark .filter-btn.active{background:var(--teal); border-color:var(--teal);}
+
+  .project-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:980px){.project-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:680px){.project-grid{grid-template-columns:1fr;}}
+  .project-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .project-card.hide{display:none;}
+  .project-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+  .project-thumb{
+    aspect-ratio:16/10; background:linear-gradient(135deg, var(--navy), var(--teal));
+    position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .project-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .project-thumb .ph{color:#fff; font-family:'Manrope',sans-serif; font-size:13px; opacity:0.85; text-align:center; padding:14px;}
+  .project-body{padding:22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .project-body h3{font-size:17.5px;}
+  .project-body p{font-size:14px; color:var(--text-soft); margin:0; flex:1;}
+  .tool-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .tool-tag{
+    font-size:11.5px; font-weight:600; font-family:'Manrope',sans-serif;
+    padding:4px 9px; border-radius:6px; background:var(--bg-alt); color:var(--teal); border:1px solid var(--border);
+  }
+  html.dark .tool-tag{background:#0B1220;}
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:300;
+    display:none; align-items:center; justify-content:center; padding:24px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:var(--card); border-radius:16px; max-width:560px; width:100%;
+    padding:32px; box-shadow:var(--shadow-lg); max-height:85vh; overflow:auto; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:18px; right:18px; background:none; border:none; font-size:20px;
+    cursor:pointer; color:var(--text-soft);
+  }
+  .modal-box h3{font-size:21px; margin-bottom:6px;}
+  .modal-box .modal-cat{font-size:12.5px; color:var(--teal); font-weight:700; margin-bottom:14px;}
+  .modal-box p{color:var(--text-soft); font-size:15px;}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{border-left:2px solid var(--border); margin-left:8px; padding-left:34px;}
+  .tl-item{position:relative; margin-bottom:8px; padding-bottom:8px;}
+  .tl-item::before{
+    content:""; position:absolute; left:-41px; top:6px; width:11px; height:11px;
+    border-radius:50%; background:var(--emerald); box-shadow:0 0 0 4px var(--bg-alt);
+  }
+  .tl-head{
+    cursor:pointer; display:flex; justify-content:space-between; align-items:baseline;
+    gap:14px; padding:16px 0; border-bottom:1px solid var(--border);
+  }
+  .tl-head h4{font-size:17.5px;}
+  .tl-head .org{font-size:13.5px; color:var(--text-soft); font-weight:500;}
+  .tl-head .chev{font-size:13px; color:var(--text-soft); transition:transform 0.2s ease;}
+  .tl-item.open .chev{transform:rotate(180deg);}
+  .tl-body{
+    max-height:0; overflow:hidden; transition:max-height 0.3s ease;
+    font-size:14.5px; color:var(--text-soft);
+  }
+  .tl-item.open .tl-body{max-height:240px;}
+  .tl-body-inner{padding:14px 0 18px;}
+  .tl-body ul{margin:0; padding-left:20px;}
+  .tl-body li{margin-bottom:6px;}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub-tabs{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px;}
+  .pub-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:980px){.pub-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:680px){.pub-grid{grid-template-columns:1fr;}}
+  .pub-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); display:none;
+  }
+  .pub-card.show{display:block;}
+  .pub-thumb{
+    aspect-ratio:16/9; background:linear-gradient(135deg, var(--teal), var(--navy));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; text-align:center; padding:14px;
+    font-family:'Manrope',sans-serif;
+  }
+  .pub-body{padding:18px 20px;}
+  .pub-cat{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--emerald); margin-bottom:6px;}
+  .pub-body h3{font-size:15.5px; margin-bottom:6px; line-height:1.3;}
+  .pub-meta{font-size:13px; color:var(--text-soft); margin-bottom:10px;}
+
+  /* ---------- GALLERY (masonry) ---------- */
+  .gallery{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px; grid-auto-rows:10px;
+  }
+  @media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);}}
+  .gallery-item{
+    border-radius:12px; overflow:hidden; cursor:pointer; position:relative;
+    background:linear-gradient(135deg, var(--navy), var(--teal));
+    box-shadow:var(--shadow); border:1px solid var(--border);
+  }
+  .gallery-item img{width:100%; height:100%; object-fit:cover; display:block;}
+  .gallery-item .gcap{
+    position:absolute; bottom:0; left:0; right:0; padding:10px 12px; font-size:12px;
+    color:#fff; background:linear-gradient(to top, rgba(15,23,42,0.75), transparent);
+    font-family:'Manrope',sans-serif;
+  }
+  .lightbox{
+    position:fixed; inset:0; background:rgba(11,18,32,0.92); z-index:300; display:none;
+    align-items:center; justify-content:center; padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:90vw; max-height:85vh; border-radius:10px;}
+  .lightbox-close{
+    position:absolute; top:24px; right:28px; color:#fff; font-size:26px; background:none; border:none; cursor:pointer;
+  }
+
+  /* ---------- ORGANIZATIONS ---------- */
+  .org-wall{display:flex; flex-wrap:wrap; gap:16px;}
+  .org-chip{
+    flex:1 1 200px; background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:20px; text-align:center; font-family:'Manrope',sans-serif; font-weight:700; font-size:14px;
+    color:var(--text-soft); transition:transform 0.2s ease;
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; min-height:120px;
+  }
+  .org-chip img{max-width:100%; max-height:56px; object-fit:contain; display:block;}
+  .org-chip .org-name{font-size:13px; color:var(--text-soft); margin-top:8px;}
+  .org-chip:hover{transform:translateY(-3px);}
+
+  /* ---------- RESUME ---------- */
+  .resume-cols{display:grid; grid-template-columns:1.4fr 1fr; gap:50px;}
+  @media (max-width:860px){.resume-cols{grid-template-columns:1fr;}}
+  .resume-block{margin-bottom:30px;}
+  .resume-block h3{font-size:15px; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal); margin-bottom:16px;}
+  .resume-entry{margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);}
+  .resume-entry:last-child{border-bottom:none;}
+  .resume-entry .ttl{font-weight:700; font-size:15px; color:var(--navy);}
+  html.dark .resume-entry .ttl{color:#F1F5F9;}
+  .resume-entry .meta{font-size:13px; color:var(--text-soft);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1.2fr; gap:50px;}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-info-row{display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:15px;}
+  .contact-info-row .ic{
+    width:34px; height:34px; border-radius:50%; background:rgba(16,185,129,0.12); color:var(--emerald);
+    display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;
+  }
+  .form-field{margin-bottom:16px;}
+  .form-field label{display:block; font-size:13.5px; font-weight:600; margin-bottom:6px; font-family:'Manrope',sans-serif;}
+  .form-field input, .form-field textarea{
+    width:100%; padding:12px 14px; border-radius:9px; border:1.5px solid var(--border);
+    background:var(--card); color:var(--text); font-family:'Inter',sans-serif; font-size:14.5px;
+  }
+  .form-field textarea{resize:vertical; min-height:110px;}
+  .form-note{font-size:12.5px; color:var(--text-soft); margin-top:10px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy); color:#CBD5E1; padding:50px 0 30px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;}
+  footer .statement{max-width:560px; font-size:14.5px;}
+  footer .fbrand{font-family:'Manrope',sans-serif; font-weight:800; color:#fff; font-size:17px; margin-bottom:8px;}
+  footer .fcopy{font-size:12.5px; opacity:0.6; margin-top:24px;}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brand">Muhammad Shoaib</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-controls">
+      <button class="icon-btn" id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <div class="eyebrow">Data & Research Analyst</div>
+        <h1>Muhammad Shoaib</h1>
+        <div class="hero-role">Specializing in Climate Resilience, Development Research & Evidence-Based Decision Making</div>
+        <p class="hero-statement">I use research, statistical analysis, and data visualization to transform complex information into actionable insights for policymakers, development practitioners, and organizations.</p>
+        <div class="hero-ctas">
+          <a href="assets/CV-Shoaib.pdf" class="btn btn-primary">Download CV</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/Profile_pic.jpeg" alt="Muhammad Shoaib" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="ph-fallback" style="display:none; flex-direction:column; align-items:center; justify-content:center; height:100%;">
+          <span class="initials">MS</span>
+          <small>Replace with headshot:<br>assets/Profile_pic.jpeg</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK IMPACT -->
+  <section class="stats">
+    <div class="wrap stats-grid" id="statsGrid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="alt" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">About Me</div>
+        <h2>Research-driven, data-grounded</h2>
+      </div>
+      <div class="about-body">
+        <p>I am an early-career Data & Research Analyst with experience spanning climate adaptation, disaster risk reduction, sustainability, development policy, and program evaluation.</p>
+        <p>My work combines rigorous research methodologies, statistical analysis, data visualization, and evidence synthesis to support informed decision-making.</p>
+        <p>I have worked across development organizations, research institutions, and the private sector, contributing to projects focused on urban resilience, sustainability, environmental policy, and strategic analysis.</p>
+        <p>My long-term interests lie in climate resilience, development economics, program evaluation, and evidence-based policymaking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS OF WORK -->
+  <section id="areas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Focus Areas</div>
+        <h2>Areas of Work</h2>
+      </div>
+      <div class="grid-4" id="areasGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS & PUBLICATIONS -->
+  <section class="alt" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Featured Work</div>
+        <h2>Projects & Publications</h2>
+        <p class="sec-lede">A selection of research, analytics, policy work, and publications — filter by category or view full details on any project or publication.</p>
+      </div>
+      <div class="filter-row" id="filterRow"></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Professional Journey</div>
+        <h2>Experience Timeline</h2>
+        <p class="sec-lede">Click any entry to expand key contributions.</p>
+      </div>
+      <div class="timeline" id="timelineList"></div>
+    </div>
+  </section>
+
+  <!-- RESEARCH & PUBLICATIONS (MERGED INTO PROJECTS) -->
+  <!-- This section has been merged into the Projects section above -->
+
+  <!-- ORGANIZATIONS -->
+  <section class="alt" id="orgs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Collaboration</div>
+        <h2>Organizations & Institutions I've Worked With</h2>
+        <p class="sec-lede">Contributed to research, analytics, policy development, sustainability initiatives, and evidence-based decision-making across academia, development organizations, think tanks, and the private sector.</p>
+      </div>
+      <div class="org-wall" id="orgWall"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Capabilities</div>
+        <h2>Skills</h2>
+      </div>
+      <div class="grid-4" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="alt" id="resume">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Experience</div>
+        <h2>Education, Experience & Certifications</h2>
+        <a href="assets/CV-Shoaib.pdf" class="btn btn-primary" style="margin-top:18px;">Download CV</a>
+      </div>
+      <div class="resume-cols">
+        <div>
+          <div class="resume-block">
+            <h3>Experience</h3>
+            <div id="resumeExperience"></div>
+          </div>
+        </div>
+        <div>
+          <div class="resume-block">
+            <h3>Education</h3>
+            <div class="resume-entry">
+              <div class="ttl">BS International Relations</div>
+              <div class="meta">Faculty of Contemporary Studies, National Defence University, Islamabad</div>
+            </div>
+          </div>
+          <div class="resume-block">
+            <h3>Certifications</h3>
+            <div class="resume-entry"><div class="ttl"><strong>Program Evaluation Certification</strong></div><div class="meta">atomcamp</div></div>
+            <div class="resume-entry"><div class="ttl"><strong>Professional Certification in Data Analytics</strong></div><div class="meta">atomcamp</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Get in Touch</div>
+        <h2>Contact</h2>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info-row"><span class="ic">✉</span> <a href="mailto:muhammadshoaib.ndu@gmail.com">muhammadshoaib.ndu@gmail.com</a></div>
+          <div class="contact-info-row"><span class="ic">in</span> <a href="https://www.linkedin.com/in/muhammadshoaib-connectnow" target="_blank" rel="noopener">LinkedIn</a></div>
+          <div class="contact-info-row"><span class="ic">⌥</span> <a href="https://github.com/shoaibibrahimm" target="_blank" rel="noopener">GitHub</a></div>
+          <div class="contact-info-row"><span class="ic">📍</span> Islamabad, Pakistan</div>
+        </div>
+        <form id="contactForm">
+          <div class="form-field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" required>
+          </div>
+          <div class="form-field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" required>
+          </div>
+          <div class="form-field">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-note">This opens your email client with the message prefilled. To collect submissions directly on the site, connect a form service like Formspree.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fbrand">Muhammad Shoaib</div>
+      <p class="statement">Using data, research, and evidence to support better decision-making for climate resilience, sustainability, and development.</p>
+    </div>
+    <div class="fcopy">© <span id="yr"></span> Muhammad Shoaib. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Project detail modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-cat" id="modalCat"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div class="tool-tags" id="modalTools"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ============ DATA ============ */
+
+const stats = [
+  {num:"12+", lbl:"Research Projects"},
+  {num:"6+", lbl:"Organizations Worked With"},
+  {num:"10+", lbl:"Publications & Research Outputs"},
+  {num:"15+", lbl:"Analytics & Policy Projects"}
+];
+
+const areas = [
+  {icon:"🌊", title:"Climate & Disaster Resilience", items:["Urban flooding","Climate adaptation","Vulnerability assessment","Disaster risk reduction"]},
+  {icon:"📊", title:"Data Analytics & Evaluation", items:["Statistical analysis","Impact evaluation","Data cleaning","Data visualization"]},
+  {icon:"♻️", title:"Sustainability & Circular Economy", items:["Waste management","Biodiesel","Emissions accounting","Environmental reporting"]},
+  {icon:"🏛", title:"Policy & Development Research", items:["Policy analysis","Stakeholder engagement","Evidence synthesis","Research reporting"]}
+];
+
+const projects = [
+  {title:"Urban Flooding Vulnerability Assessment", cats:["Field Research"], desc:"Research on socioeconomic impacts of urban flooding and community coping strategies in Rawalpindi, based on a structured household survey.", tools:["Stata","Survey Research","Policy Analysis"], img:"assets/Thesis_project.jpeg", type:"project"},
+  {title:"Health Insurance Subsidy Program Evaluation", cats:["Field Research"], desc:"Impact evaluation of a health insurance subsidy program using causal inference techniques.", tools:["Stata","OLS","RDD","Diff-in-Diffs","PSM"], img:"assets/M&E_pic.jpeg", type:"project"},
+  {title:"Terrorist Attacks Against Chinese Nationals in Pakistan", cats:["Infographics"], desc:"Research analysis on security threats targeting Chinese nationals.", tools:[], year:"2025", source:"ISSRA, NDU", url:"https://issra.pk/infographics.php", type:"publication"},
+  {title:"Post-Cold War Strategic Realignment", cats:["Infographics"], desc:"Strategic analysis of global power dynamics in the post-Cold War era.", tools:[], year:"2025", source:"ISSRA, NDU", url:"https://issra.pk/infographics.php", type:"publication"},
+  {title:"Harnessing Soft Power: China in Global Climate Governance", cats:["Opinion Articles"], desc:"An analysis of China's soft power strategies in global climate governance.", tools:[], source:"Modern Diplomacy", url:"https://moderndiplomacy.eu/2024/02/16/harnessing-soft-power-china-in-global-climate-governance/", type:"publication"},
+  {title:"The Crisis in Yemen", cats:["Opinion Articles"], desc:"Analysis of the humanitarian and political crisis in Yemen.", tools:[], source:"International Affairs Forum", url:"https://ia-forum.org/Content/ViewInternal_Document.cfm?contenttype_id=1&ContentID=9652", type:"publication"},
+  {title:"The Thucydides Trap", cats:["Opinion Articles"], desc:"Examining the Thucydides Trap in contemporary geopolitics.", tools:[], source:"The Diplomatic Insights", url:"https://thediplomaticinsight.com/thucydides-trap-graham-allisons-analysis-in-destined-for-war/", type:"publication"}
+];
+const projectFilters = ["Field Research","Infographics","Opinion Articles","Conference Papers","Journal Publications"];
+
+const journey = [
+  {role:"Research Fellow", org:"Helping Hands for Relief & Development", contributions:["Coordinate research and reporting between programme managers and field staff.","Support evidence-based programme decisions with field-level data."]},
+  {role:"Data & Research Intern", org:"Sustainable Development Policy Institute (SDPI)", contributions:["Contributed to policy research outputs on development and sustainability topics.","Supported data collection and synthesis for research reports."]},
+  {role:"Research Intern", org:"ISSRA, National Defence University", contributions:["Produced research infographics and strategic analysis.","Assisted with research on regional security and policy topics."]},
+  {role:"Research & Communication Associate", org:"WeClean", contributions:["Supported sustainability research and environmental reporting.","Coordinated communication across project workstreams."]},
+  {role:"Data Analytics Intern", org:"Mohafiz Pulse", contributions:["Worked on data analytics tasks supporting field operations.","Contributed to structured data logging and reporting."]}
+];
+
+/* Publications data (merged into projects array above) */
+
+const galleryItems = [
+  {label:"District Adaptation Dashboard", img:"assets/images/gallery/dashboard1.jpg", tall:true},
+  {label:"ISSRA Infographic", img:"assets/images/gallery/infographic1.jpg"},
+  {label:"Climate Vulnerability Map", img:"assets/images/gallery/map1.jpg", tall:true},
+  {label:"Power BI Dashboard", img:"assets/images/gallery/dashboard2.jpg"},
+  {label:"Spatial Visualization", img:"assets/images/gallery/spatial1.jpg"},
+  {label:"Research Graphic", img:"assets/images/gallery/graphic1.jpg", tall:true},
+  {label:"Survey Data Map", img:"assets/images/gallery/map2.jpg"},
+  {label:"Analytics Dashboard", img:"assets/images/gallery/dashboard3.jpg"}
+];
+
+const orgs = [
+  {name:"Helping Hands for Relief & Development", logo:"assets/hhrd_logo.png", alt:"Helping Hands for Relief & Development logo"},
+  {name:"SDPI", logo:"assets/sdpi_logo.webp", alt:"SDPI logo"},
+  {name:"ISSRA", logo:"assets/issra_logo.png", alt:"ISSRA logo"},
+  {name:"WeClean", logo:"assets/WeClean-Logo-Dark.png", alt:"WeClean logo"},
+  {name:"National Defence University", logo:"assets/NDU-Logo.jpg", alt:"National Defence University logo"}
+];
+
+const skills = [
+  {icon:"🔎", title:"Research & Evaluation", items:["Survey Design","Sampling","FGDs","KIIs","Program Evaluation"]},
+  {icon:"📈", title:"Data Analytics", items:["Stata","SPSS","Python","Excel","SQL"]},
+  {icon:"🗺", title:"Visualization & GIS", items:["Power BI","Tableau","QGIS","Data Storytelling","Spatial Visualization"]},
+  {icon:"🏛", title:"Policy & Development", items:["Policy Analysis","Climate Adaptation","Sustainability","Stakeholder Engagement"]}
+];
+
+/* ============ RENDER ============ */
+
+function imgFallback(src, label){
+  return `<img src="${src}" alt="${label}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+          <div class="ph" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center; color:#fff;">${label}</div>`;
+}
+
+document.getElementById('statsGrid').innerHTML = stats.map(s => `
+  <div class="stat-card"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>
+`).join('');
+
+document.getElementById('areasGrid').innerHTML = areas.map(a => `
+  <div class="area-card">
+    <div class="dot">${a.icon}</div>
+    <h3>${a.title}</h3>
+    <ul>${a.items.map(i => `<li>${i}</li>`).join('')}</ul>
+  </div>
+`).join('');
+
+/* Projects */
+const filterRow = document.getElementById('filterRow');
+filterRow.innerHTML = projectFilters.map((f,i) => `<button class="filter-btn ${i===0?'active':''}" data-filter="${f}">${f}</button>`).join('');
+
+function renderProjects(filter){
+  const projectGrid = document.getElementById('projectGrid');
+  projectGrid.innerHTML = projects.map((p, idx) => {
+    const isInCategory = p.cats.includes(filter);
+    const cardClass = isInCategory ? '' : 'hide';
+    
+    if(p.type === 'project'){
+      return `
+      <div class="project-card ${cardClass}" data-idx="${idx}">
+        <div class="project-thumb" style="background-image:linear-gradient(180deg, rgba(15,23,42,0.18), rgba(15,23,42,0.55)), url('${p.img}'); background-size:cover; background-position:center; position:relative;">
+        </div>
+        <div class="project-body">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="tool-tags">${p.tools.map(t => `<span class="tool-tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>`;
+    } else {
+      return `
+      <div class="project-card ${cardClass}" data-idx="${idx}" style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);">
+        <div style="flex:1;">
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--emerald); margin-bottom:6px;">${p.cats.join(' · ')}</div>
+          <h3>${p.title}</h3>
+          ${p.source ? `<div style="font-size:13px; color:var(--text-soft); margin-bottom:10px;">${p.source}${p.year ? ` · ${p.year}` : ''}</div>` : ''}
+          <p style="font-size:14px; color:var(--text-soft); margin:0 0 10px; flex:1;">${p.desc}</p>
+          ${p.tools && p.tools.length ? `<div class="tool-tags">${p.tools.map(t => `<span class="tool-tag">${t}</span>`).join('')}</div>` : ''}
+          ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:12px; display:inline-flex;">View on Source</a>` : ''}
+        </div>
+      </div>`;
+    }
+  }).join('');
+  attachModalListeners();
+}
+renderProjects('Field Research');
+
+filterRow.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterRow.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const selectedFilter = btn.dataset.filter;
+    renderProjects(selectedFilter);
+  });
+});
+
+/* Modal */
+const modal = document.getElementById('projectModal');
+function attachModalListeners(){
+  document.querySelectorAll('.view-details').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = projects[btn.dataset.idx];
+      document.getElementById('modalCat').textContent = p.cats.join(' · ');
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDesc').textContent = p.desc;
+      const toolsHtml = p.type === 'publication' ? `<div style="font-size:13px; color:var(--text-soft); margin-top:12px;">${p.source} · ${p.year}</div>` : '';
+      document.getElementById('modalTools').innerHTML = p.tools.map(t => `<span class="tool-tag">${t}</span>`).join('') + toolsHtml;
+      modal.classList.add('open');
+    });
+  });
+}
+document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('open'); });
+
+/* Timeline */
+document.getElementById('timelineList').innerHTML = journey.map((j, idx) => `
+  <div class="tl-item" data-idx="${idx}">
+    <div class="tl-head">
+      <div><h4>${j.role}</h4><div class="org">${j.org}</div></div>
+      <span class="chev">▾</span>
+    </div>
+    <div class="tl-body"><div class="tl-body-inner"><ul>${j.contributions.map(c => `<li>${c}</li>`).join('')}</ul></div></div>
+  </div>
+`).join('');
+document.querySelectorAll('.tl-head').forEach(head => {
+  head.addEventListener('click', () => head.parentElement.classList.toggle('open'));
+});
+
+/* Publications (removed - merged into Projects) */
+
+/* Organizations */
+document.getElementById('orgWall').innerHTML = orgs.map(o => `
+  <div class="org-chip">
+    ${o.logo ? `<img src="${o.logo}" alt="${o.alt}">` : `<span>${o.name}</span>`}
+    ${o.logo ? `<div class="org-name">${o.name}</div>` : ''}
+  </div>`).join('');
+
+/* Skills */
+document.getElementById('skillsGrid').innerHTML = skills.map(s => `
+  <div class="skill-card">
+    <div class="dot">${s.icon}</div>
+    <h3>${s.title}</h3>
+    <ul>${s.items.map(i => `<li>${i}</li>`).join('')}</ul>
+  </div>
+`).join('');
+
+/* Resume */
+document.getElementById('resumeExperience').innerHTML = journey.map(j => `
+  <div class="resume-entry"><div class="ttl">${j.role}</div><div class="meta">${j.org}</div></div>
+`).join('');
+
+/* ============ UI BEHAVIOR ============ */
+
+/* Mobile nav */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true':'false');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* Dark mode */
+const darkToggle = document.getElementById('darkToggle');
+function applyDark(isDark){
+  document.documentElement.classList.toggle('dark', isDark);
+  darkToggle.textContent = isDark ? '☀️' : '🌙';
+}
+let savedDark = false;
+try{ savedDark = localStorage.getItem('shoaib-dark') === '1'; } catch(e){}
+applyDark(savedDark);
+darkToggle.addEventListener('click', () => {
+  const isDark = !document.documentElement.classList.contains('dark');
+  applyDark(isDark);
+  try{ localStorage.setItem('shoaib-dark', isDark ? '1':'0'); } catch(e){}
+});
+
+/* Contact form */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value;
+  const email = document.getElementById('cf-email').value;
+  const msg = document.getElementById('cf-msg').value;
+  const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+  window.location.href = `mailto:muhammadshoaib.ndu@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${body}`;
+});
+</script>
+</body>
+</html>
